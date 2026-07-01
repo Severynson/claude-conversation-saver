@@ -2,13 +2,11 @@
   "name": "conversation-saver",
   "version": "2.0.0",
   "description": "Automatic conversation saving plugin built on the conversation-logger skill. Adds Stop hook for real-time saving and slash commands for searching conversation history.",
-  "author": "sirkitree",
+  "author": {
+    "name": "Jerad Bitner",
+    "url": "https://github.com/sirkitree"
+  },
+  "homepage": "https://github.com/sirkitree/claude-conversation-saver",
   "repository": "https://github.com/sirkitree/claude-conversation-saver",
-  "install_script": "install.sh",
-  "hooks": {
-    "Stop": [{
-      "type": "command",
-      "command": "${PLUGIN_DIR}/hooks/stop.sh"
-    }]
-  }
+  "license": "MIT"
 }

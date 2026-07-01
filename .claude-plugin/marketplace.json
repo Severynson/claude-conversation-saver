@@ -3,10 +3,13 @@
   "owner": {
     "name": "sirkitree"
   },
+  "metadata": {
+    "description": "Auto-save and search your Claude Code conversation history."
+  },
   "plugins": [
     {
       "name": "conversation-saver",
-      "source": "./.claude-plugin",
+      "source": ".",
       "description": "Auto-save and search your Claude Code conversations"
     }
   ]

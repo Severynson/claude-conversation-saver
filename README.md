@@ -154,17 +154,25 @@ This means you always have an up-to-date snapshot of your conversation, no need 
 claude-conversation-saver/
 ├── .claude-plugin/
 │   ├── plugin.json              # Plugin manifest
-│   ├── install.sh               # Ensures skill is installed
-│   ├── commands/
-│   │   ├── convo-search.md      # Search slash command
-│   │   ├── convo-list.md        # List slash command
-│   │   └── convo-recent.md      # Recent slash command
-│   ├── hooks/
-│   │   └── stop.sh              # Real-time auto-save hook (calls skill)
-│   └── scripts/
-│       └── search-conversations.sh # Wrapper (calls skill)
+│   └── marketplace.json         # Marketplace manifest
+├── commands/
+│   ├── convo-search.md          # Search slash command
+│   ├── convo-list.md            # List slash command
+│   └── convo-recent.md          # Recent slash command
+├── hooks/
+│   ├── hooks.json               # Stop hook registration (auto-discovered)
+│   └── stop.sh                  # Real-time auto-save hook (calls skill)
+├── scripts/
+│   └── search-conversations.sh  # Wrapper (calls skill)
+├── install.sh                   # Optional manual skill installer
 └── README.md
 ```
+
+> **Plugin layout note:** Claude Code discovers a plugin's `commands/`, `hooks/`,
+> `agents/`, and `skills/` directories at the plugin **root** (the directory that
+> contains `.claude-plugin/`). Only `plugin.json` and `marketplace.json` live inside
+> `.claude-plugin/`. The Stop hook is registered via the auto-discovered
+> `hooks/hooks.json`, so no `hooks` field is needed in `plugin.json`.
 
 ## Troubleshooting
 
